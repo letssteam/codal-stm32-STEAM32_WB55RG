@@ -1,5 +1,12 @@
 #include "STeaMi.h"
 
+#include "STeaMiEyes.h"
+
+// A program sets it to 0 in the `config` of codal.json to keep the display as it is.
+#ifndef STEAMI_BOOT_EYES
+    #define STEAMI_BOOT_EYES 1
+#endif
+
 using namespace codal;
 
 STeaMi* codal::default_device_instance = nullptr;
@@ -57,6 +64,10 @@ int STeaMi::init()
     }
 
     status |= DEVICE_COMPONENT_STATUS_IDLE_TICK;
+
+#if CONFIG_ENABLED(STEAMI_BOOT_EYES)
+    showEyes(*this);
+#endif
 
     return DEVICE_OK;
 }
