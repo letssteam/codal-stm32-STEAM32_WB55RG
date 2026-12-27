@@ -1,0 +1,75 @@
+name: build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its previous run; a run started on main finishes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TARGET: codal-stm32-STEAM32_WB55RG
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      # Same image as https://github.com/steamicc/codal-steami.
+      image: letssteam/makecode-toolchain:latest@sha256:957c27d3d589234f31a24e7ecb4dd5dc336055413b0161c751c3fbfeeef5f909
+      options: --user 1001 --security-opt no-new-privileges
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the format of the sources
+        run: clang-format --dry-run --Werror model/*.h model/*.cpp samples/*.cpp
+
+  # Built as on a developer's machine, with the environment of codal-steami.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: letssteam/makecode-toolchain:latest@sha256:957c27d3d589234f31a24e7ecb4dd5dc336055413b0161c751c3fbfeeef5f909
+      options: --user 1001 --security-opt no-new-privileges
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: default application
+            make: build_codal-stm32-STEAM32_WB55RG
+          # Uses every pin and bus of the model.
+          - name: DEMO_SAMPLE
+            make: build_codal-steami-samples SAMPLE=DEMO_SAMPLE
+          - name: BLE_BROADCAST_SAMPLE
+            make: build_codal-steami-samples SAMPLE=BLE_BROADCAST_SAMPLE
+    name: build (${{ matrix.name }})
+    steps:
+      - name: Checkout the development environment
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: steamicc/codal-steami
+
+      - name: Clone the CODAL repositories
+        run: make setup
+
+      # Replaces the clone of main by the commit to check.
+      - name: Checkout this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: codal/libraries/${{ env.TARGET }}
+
+      - name: Build
+        run: make ${{ matrix.make }}
+
+      # The build system may fetch libraries: make sure it built this commit.
+      - name: Check the commit that was built
+        run: |
+          git config --global --add safe.directory '*'
+          test "$(git -C "codal/libraries/$TARGET" rev-parse HEAD)" = "$GITHUB_SHA"

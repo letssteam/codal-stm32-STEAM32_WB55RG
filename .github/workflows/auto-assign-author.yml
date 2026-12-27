@@ -1,0 +1,28 @@
+name: "👤 Auto-assign author"
+
+on:
+  pull_request:
+    types:
+      - opened
+
+jobs:
+  assign-author:
+    # Dependabot cannot be assigned and fork PRs get a read-only token under
+    # pull_request: skip them instead of failing with 403.
+    if: >-
+      github.actor != 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: "👤 Assign PR author"
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            await github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              assignees: [context.payload.pull_request.user.login]
+            });
