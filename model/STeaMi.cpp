@@ -68,7 +68,7 @@ ManagedString STeaMi::getSerial()
     char* start = &digits[sizeof(digits) - 1];
     uint64_t n  = target_get_serial();
 
-    *start = '\0';
+    *start      = '\0';
     do {
         *--start = static_cast<char>('0' + n % 10);
         n /= 10;
