@@ -21,7 +21,7 @@ container. Without the hooks, the same checks run on each pull request.
 
 1. Open an issue.
 2. Create a branch from `main`: `<type>/<kebab-case>`, for example `fix/edge-connector-pins`.
-3. Build the default application and `DEMO_SAMPLE`; try them on a board when the change can alter
+3. Build the default application and `COMPOSANTS_SAMPLE`; try them on a board when the change can alter
    how a program runs.
 4. Open a pull request that references the issue (`Closes #N`).
 5. It is merged with a squash once the CI is green: its title becomes the commit message.
@@ -63,7 +63,7 @@ docs: List the drivers of each board revision.
 | Check | What |
 | --- | --- |
 | `format` | `clang-format` on `model/` and `samples/` |
-| `build` | default application, `DEMO_SAMPLE` and `BLE_BROADCAST_SAMPLE` |
+| `build` | default application, `COMPOSANTS_SAMPLE` and `BLE_ANNONCE_SAMPLE` |
 | `check-commits` | branch name, commit messages, pull request title |
 
 The toolchain image is pinned by digest and follows the one of `codal-steami`.

@@ -47,7 +47,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work -w /work
 ```
 
 This builds the Blink. To build a sample, use the target `build_codal-steami-samples` with
-`SAMPLE=BUTTONS_SAMPLE`; the [README of codal-steami](https://github.com/steamicc/codal-steami#readme)
+`SAMPLE=LEDS_BOUTONS_SAMPLE`; the [README of codal-steami](https://github.com/steamicc/codal-steami#readme)
 gives the other commands and the VS Code setup.
 
 To flash the board, copy `codal/STM32.hex` to the `STeaMi` USB volume.
@@ -92,21 +92,21 @@ and V1b.
 
 | Component | Board | Driver in `codal-stm32` | Sample |
 | --- | --- | --- | --- |
-| LEDs, buttons A, B and Menu | all | pins of the model | `BLINK_SAMPLE`, `BUTTONS_SAMPLE` |
-| D-pad (MCP23009E expander) | all | `MCP23009-E` | `DEMO_SAMPLE` |
-| Distance (VL53L1X) | all | `VL53L1X` | `VL53L1X_SAMPLE` |
-| Motion (ISM330DL) | all | `ISM330DL` | `DEMO_SAMPLE` |
-| Magnetometer (LIS2MDL) | all | `LIS2MDL` | `DEMO_SAMPLE` |
-| Battery gauge (BQ27441) | all | `BQ27441` | `BQ27441_SAMPLE` |
-| Microphone | all | `STM32SAI` | `SAI_SAMPLE` |
-| Flash memory of the interface chip | all | `daplink_flash` | `DAPLINK_FLASH_SAMPLE` |
-| Bluetooth Low Energy | all | `Bluetooth` | `BLE_BROADCAST_SAMPLE` |
-| Temperature, humidity, pressure (BME280) | V1c | `BME280` | `BME280_SAMPLE` |
+| LEDs, buttons A, B and Menu | all | pins of the model | `CLIGNOTER_LED_SAMPLE`, `LEDS_BOUTONS_SAMPLE` |
+| D-pad (MCP23009E expander) | all | `MCP23009-E` | `COMPOSANTS_SAMPLE` |
+| Distance (VL53L1X) | all | `VL53L1X` | `DRIVER_VL53L1X_SAMPLE` |
+| Motion (ISM330DL) | all | `ISM330DL` | `COMPOSANTS_SAMPLE` |
+| Magnetometer (LIS2MDL) | all | `LIS2MDL` | `COMPOSANTS_SAMPLE` |
+| Battery gauge (BQ27441) | all | `BQ27441` | `DRIVER_BQ27441_SAMPLE` |
+| Microphone | all | `STM32SAI` | `DRIVER_IMP34DT05_SAMPLE` |
+| Flash memory of the interface chip | all | `daplink_flash` | `DRIVER_DAPLINK_FLASH_SAMPLE` |
+| Bluetooth Low Energy | all | `Bluetooth` | `BLE_ANNONCE_SAMPLE` |
+| Temperature, humidity, pressure (BME280) | V1c | `BME280` | `DRIVER_BME280_SAMPLE` |
 | Round display (GC9A01) | V1c | none yet | |
-| Humidity, temperature (WSEN-HIDS) | V1a, V1b | `HTS221` | `HTS221_SAMPLE` |
-| Pressure (WSEN-PADS) | V1a, V1b | `WSEN-PADS` | `WSEN_PADS_SAMPLE` |
-| Light, colour, gesture (APDS-9960) | V1a, V1b | `APDS9960` | `APDS9960_SAMPLE` |
-| Display (SSD1327) | V1a, V1b | `SSD1327` | `OLED_SSD1327_SAMPLE` |
+| Humidity, temperature (WSEN-HIDS) | V1a, V1b | `HTS221` | `COMPOSANTS_SAMPLE` |
+| Pressure (WSEN-PADS) | V1a, V1b | `WSEN-PADS` | `DRIVER_WSEN_SAMPLE` |
+| Light, colour, gesture (APDS-9960) | V1a, V1b | `APDS9960` | `DRIVER_APDS9960_SAMPLE` |
+| Display (SSD1327) | V1a, V1b | `SSD1327` | `DRIVER_SSD1327_SAMPLE` |
 | Jacdac connector | all | in progress ([codal-stm32#118](https://github.com/letssteam/codal-stm32/pull/118)) | |
 
 A driver in this table exists and builds. It does not mean that it has been checked on the V1c:
