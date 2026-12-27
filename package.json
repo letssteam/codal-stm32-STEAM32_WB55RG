@@ -2,7 +2,7 @@
   "name": "codal-stm32-steam32-wb55rg",
   "private": true,
   "description": "CODAL target of the STeaMi board.",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "engines": {
     "node": ">=20.17"
   },
