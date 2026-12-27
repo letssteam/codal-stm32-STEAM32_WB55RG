@@ -139,8 +139,8 @@ enum class PinIndex : int {
 #define ID_PIN_P14                 ID_PIN_PB14
 #define ID_PIN_P15                 ID_PIN_PB15
 #define ID_PIN_P16                 ID_PIN_PE4
-#define ID_PIN_P19                 ID_PIN_PC1
-#define ID_PIN_P20                 ID_PIN_PC0
+#define ID_PIN_P19                 ID_PIN_PC0
+#define ID_PIN_P20                 ID_PIN_PC1
 #define ID_PIN_P24                 ID_PIN_GPIO3
 #define ID_PIN_P25                 ID_PIN_GPIO4
 #define ID_PIN_P28                 ID_PIN_GPIO1
