@@ -1,133 +1,128 @@
-# Codal target for the STeaMi Board[![codal-buildtarget](https://github.com/letssteam/codal-stm32-STEAM32_WB55RG/actions/workflows/codal-buildtarget.yml/badge.svg)](https://github.com/letssteam/codal-stm32-STEAM32_WB55RG/actions/workflows/codal-buildtarget.yml)
+# codal-stm32-STEAM32_WB55RG
 
-Codal target for the [STeaMi](https://www.steami.cc/) programming board. Codal comprises the core set of drivers, mechanisms and types that form the runtime for a board in Makecode.
+[![build](https://github.com/steamicc/codal-stm32-STEAM32_WB55RG/actions/workflows/build.yml/badge.svg)](https://github.com/steamicc/codal-stm32-STEAM32_WB55RG/actions/workflows/build.yml)
 
-## Overview
+[CODAL](https://github.com/lancaster-university/codal) target of the
+[STeaMi](https://www.steami.cc/) board. CODAL (Component Oriented Device Abstraction Layer) is the
+C++ runtime developed by Lancaster University and used by Microsoft MakeCode.
 
-The codal runtime, developed by Lancaster University, provides an easy-to-use environment for programming the board in the C/C++ language. It contains device drivers for all the hardware capabilities, and also a suite of runtime mechanisms to make programming easier and more flexible. These range from control of the LED matrix display display control to peer-to-peer radio communication and secure Bluetooth Low Energy services.
+This repository describes the board to CODAL: its pins, its buses and its build settings. It
+contains no driver.
 
-Besides supporting development in C/C++, the runtime is specifically designed specifically to support higher level languages targeting physical computing and computer science education. It is currently used as a support library for Microsoft MakeCode
+The CODAL support of the board is being resumed (December 2026). The maintained ways to program the
+board are MicroPython and Arduino: see the [STeaMi wiki](https://wiki.steami.cc).
 
-Codal-core must be implemented by third party developpers to support new hardware target.
+## Where things are
 
-## Board Information
+| Repository | Content |
+| --- | --- |
+| This one | Model of the board, build settings, debug scripts |
+| [steamicc/codal-steami](https://github.com/steamicc/codal-steami) | Development environment: clone, build, flash and debug everything |
+| [steamicc/codal-steami-samples](https://github.com/steamicc/codal-steami-samples) | Sample programs |
+| [letssteam/codal-stm32](https://github.com/letssteam/codal-stm32) | STM32 layer and drivers of the sensors |
+| [letssteam/codal-core](https://github.com/letssteam/codal-core) | CODAL runtime |
+| [letssteam/codal](https://github.com/letssteam/codal) | Build system |
 
-[STeaMi](https://www.steami.cc/) is a STM32 microcontoller-based programming board tailored for the classroom. STeaMi is designed for projects that use a ton of sensors, all built-in!
+What is specific to the STeaMi is in the `steamicc` organisation; the layers shared with other
+boards are in `letssteam`.
 
-You can explore your world, measure, log and learn! Transmit data over Bluetooth to a computer or mobile device for data plotting and logging, or save it for later use.
+In this repository:
 
-<img src="https://github.com/steamicc/assets/blob/main/Steami.png?raw=true"/>
+- `model/`: the `STeaMi` class (timer, message bus, serial port, I2C and SPI buses) and the
+  `STeaMiIO` class (pins);
+- `target.json`: processor, compiler flags and CODAL settings;
+- `target-locked.json`: the same, with the exact versions of the libraries;
+- `samples/main.cpp`: the default application (Blink), used when there is no other;
+- `scripts/`: OpenOCD configuration and SVD file, used by the debugger.
 
-## Feature List (and if implemented in codal)
+## Build and flash
 
-- [x] STM32WB55 Application Processor
-- [x] Bluetooth Wireless Communication
-- [x] Tact momentary push buttons
-- [x] Circular display
-- [x] Motion sensors
-- [x] Environemental sensors
-- [x] Light sensors
-- [x] Distance and gesture sensor
-- [x] Power supply management
-- [x] USB Serial Communications
-- [x] Flash memory
-- [x] Expansion connectors:
-  - [x] micro:bit edge connector
-  - [ ] Jacdac connectors
-  - [x] Qwiic/STEMMA connectors
-  - [x] Additionnal Croc connectors
+Docker is the only tool needed. From the development environment:
 
-## Easy Installation
+```bash
+git clone https://github.com/steamicc/codal-steami.git
+cd codal-steami
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work -w /work \
+    letssteam/makecode-toolchain:latest make setup build_codal-stm32-STEAM32_WB55RG
+```
 
-Install all dependencies for cross compiling on a programming board could be a tedious (and time consuming) experience. To allows developers to benefit from a consistent experience when writing, compiling, and debugging their code for Codal we create an additionnal repo called [codal-letssteam](https://github.com/letssteam/codal-letssteam). To use it follow this steps :
+This builds the Blink. To build a sample, use the target `build_codal-steami-samples` with
+`SAMPLE=BUTTONS_SAMPLE`; the [README of codal-steami](https://github.com/steamicc/codal-steami#readme)
+gives the other commands and the VS Code setup.
 
-1. **Clone the repository**:
+To flash the board, copy `codal/STM32.hex` to the `STeaMi` USB volume.
 
-   ```bash
-   git clone https://github.com/letssteam/codal-letssteam.git
-   cd codal-letssteam
-   ```
+## Use the model
 
-2. **Open with VSCode**:
+```cpp
+#include "STeaMi.h"
 
-   - Open VSCode.
-   - Open the file `codal-letssteam.code-workspace` and click on `Open Workspace` button.
-   - Choose the "Open in a Dev Container" option to automatically configure the environment.
+codal::STeaMi steami;
 
-3. **Use build tasks**:
-   - Use the tasks defined in the Makefile to compile and deploy your program.
+auto main() -> int
+{
+    steami.init();
 
-## Manual Installation
-
-Before using this target, you need to configure your platforms with software.
-Codal is also a build system to simplify as much as possible the experience of novice users, so the steps are simple:
-
-1. Install `git` and ensure it is available on your platforms path.
-2. Install the `arm-none-eabi-*` command line utilities for ARM based devices and ensure they are available on your platforms path.
-3. Install [CMake](https://cmake.org)(Cross platform make). CMake is the build system that handle all the compilation and configuration.
-4. Install `Python` (if you are unfamiliar with CMake). Python scripts are used to simplify the build process and hide CMake.
-5. Clone the repository <https://github.com/lancaster-university/codal>
-
-## Building
-
-- Create a `codal.json` file :
-  ```json
-  {
-    "target": {
-      "name": "codal-stm32-STEAM32_WB55RG",
-      "url": "https://github.com/letssteam/codal-stm32-STEAM32_WB55RG",
-      "branch": "master",
-      "type": "git",
-      "test_ignore": true
+    while (true) {
+        steami.io.ledRed.setDigitalValue(1);
+        steami.sleep(500);
+        steami.io.ledRed.setDigitalValue(0);
+        steami.sleep(500);
     }
-  }
-  ```
-- In the root of the codal repository type `python build.py -c` the `-c` option cleans before building.
-- The bin file `STM32.bin` will be placed at the location specified by `codal.json`, by default this is the root.
-- To test the sample program, you can just copy the binary file in the mass storage of the board.
-
-### Advanced use
-
-If you would like to override or define any additional configuration options (`#define's`) that are used by the supporting libraries, the codal build system allows the addition of a config field in `codal.json`:
-
-```json
-{
-  "target": {
-    "name": "codal-stm32-STEAM32_WB55RG",
-    "url": "https://github.com/letssteam/codal-stm32-STEAM32_WB55RG",
-    "branch": "master",
-    "type": "git",
-    "test_ignore": true
-  },
-  "config": {
-    "NUMBER_ONE": 1
-  },
-  "application": "source",
-  "output_folder": "."
 }
 ```
 
-The above example will be translate `"NUMBER_ONE":1` into: `#define NUMBER_ONE     1` and force include it during compilation. You can also specify alternate application or output folders.
+| Member | Use |
+| --- | --- |
+| `steami.serial` | Serial port of the USB connector, through the interface chip |
+| `steami.i2cInt` | I2C bus of the sensors on the board |
+| `steami.i2cExt` | I2C bus of the edge connector (P19, P20) and of the Qwiic connector |
+| `steami.spiInt` | SPI bus of the display |
+| `steami.spiExt` | SPI bus of the edge connector (P13, P14, P15) |
+| `steami.io` | Pins: `p0` to `p16`, `p19`, `p20`, LEDs, buttons A, B and Menu, speaker, microphone… |
 
-#### Execute a specific sample application
+Drivers are created by the application, on one of these buses.
 
-By default, the application present in the `source` directory is the content of the `samples` directory of this repository. Since you can just execute one example at the time, you need to configure your target to specify the one you want.
+The board variant defines the macros `P0` to `P20`: do not use these names for anything else.
 
-For example, if you want to test the `BLE_TEMPERATURE_ALARM_SAMPLE`, you need to configure the corresponding `#define` with the following `codal.json`:
+## Hardware support
 
-```json
-{
-  "target": {
-    "name": "codal-stm32-STEAM32_WB55RG",
-    "url": "https://github.com/letssteam/codal-stm32-STEAM32_WB55RG",
-    "branch": "master",
-    "type": "git",
-    "test_ignore": true
-  },
-  "config": {
-    "BLE_TEMPERATURE_ALARM_SAMPLE": 1
-  },
-  "application": "source",
-  "output_folder": "."
-}
-```
+The V1c is the deployed revision of the board. The sensors and the display are not the same on V1a
+and V1b.
+
+| Component | Board | Driver in `codal-stm32` | Sample |
+| --- | --- | --- | --- |
+| LEDs, buttons A, B and Menu | all | pins of the model | `BLINK_SAMPLE`, `BUTTONS_SAMPLE` |
+| D-pad (MCP23009E expander) | all | `MCP23009-E` | `DEMO_SAMPLE` |
+| Distance (VL53L1X) | all | `VL53L1X` | `VL53L1X_SAMPLE` |
+| Motion (ISM330DL) | all | `ISM330DL` | `DEMO_SAMPLE` |
+| Magnetometer (LIS2MDL) | all | `LIS2MDL` | `DEMO_SAMPLE` |
+| Battery gauge (BQ27441) | all | `BQ27441` | `BQ27441_SAMPLE` |
+| Microphone | all | `STM32SAI` | `SAI_SAMPLE` |
+| Flash memory of the interface chip | all | `daplink_flash` | `DAPLINK_FLASH_SAMPLE` |
+| Bluetooth Low Energy | all | `Bluetooth` | `BLE_BROADCAST_SAMPLE` |
+| Temperature, humidity, pressure (BME280) | V1c | `BME280` | `BME280_SAMPLE` |
+| Round display (GC9A01) | V1c | none yet | |
+| Humidity, temperature (WSEN-HIDS) | V1a, V1b | `HTS221` | `HTS221_SAMPLE` |
+| Pressure (WSEN-PADS) | V1a, V1b | `WSEN-PADS` | `WSEN_PADS_SAMPLE` |
+| Light, colour, gesture (APDS-9960) | V1a, V1b | `APDS9960` | `APDS9960_SAMPLE` |
+| Display (SSD1327) | V1a, V1b | `SSD1327` | `OLED_SSD1327_SAMPLE` |
+| Jacdac connector | all | in progress ([codal-stm32#118](https://github.com/letssteam/codal-stm32/pull/118)) | |
+
+A driver in this table exists and builds. It does not mean that it has been checked on the V1c:
+most of the samples were written for the first revisions.
+
+Known limits of the model:
+
+- the pins of the expander (`p24`, `p25`, `p28`, `p29` and the four directions of the D-pad) are
+  declared but do not work as pins: use the `MCP23009-E` driver
+  ([#22](https://github.com/steamicc/codal-stm32-STEAM32_WB55RG/issues/22));
+- the model does not know the revision of the board (same issue).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE).
