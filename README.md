@@ -19,7 +19,8 @@ board are MicroPython and Arduino: see the [STeaMi wiki](https://wiki.steami.cc)
 | This one | Model of the board, build settings, debug scripts |
 | [steamicc/codal-steami](https://github.com/steamicc/codal-steami) | Development environment: clone, build, flash and debug everything |
 | [steamicc/codal-steami-samples](https://github.com/steamicc/codal-steami-samples) | Sample programs |
-| [letssteam/codal-stm32](https://github.com/letssteam/codal-stm32) | STM32 layer and drivers of the sensors |
+| [letssteam/codal-stm32](https://github.com/letssteam/codal-stm32) | STM32 layer |
+| [steamicc/arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) | Drivers and `Steami` object, shared with Arduino |
 | [letssteam/codal-core](https://github.com/letssteam/codal-core) | CODAL runtime |
 | [letssteam/codal](https://github.com/letssteam/codal) | Build system |
 
@@ -81,7 +82,9 @@ auto main() -> int
 | `steami.spiExt` | SPI bus of the edge connector (P13, P14, P15) |
 | `steami.io` | Pins: `p0` to `p16`, `p19`, `p20`, LEDs, buttons A, B and Menu, speaker, microphone… |
 
-Drivers are created by the application, on one of these buses.
+The drivers are in [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib/blob/main/codal/README.md),
+shared with Arduino. Its `Steami` object finds the revision of the board, and gives each quantity from
+the right chip: the same program runs on a V1a, a V1b and a V1c.
 
 The board variant defines the macros `P0` to `P20`: do not use these names for anything else.
 
@@ -90,34 +93,35 @@ The board variant defines the macros `P0` to `P20`: do not use these names for a
 The V1c is the deployed revision of the board. The sensors and the display are not the same on V1a
 and V1b.
 
-| Component | Board | Driver in `codal-stm32` | Sample |
+| Component | Board | Class in `arduino-steami-lib` | Sample |
 | --- | --- | --- | --- |
-| LEDs, buttons A, B and Menu | all | pins of the model | `CLIGNOTER_LED_SAMPLE`, `LEDS_BOUTONS_SAMPLE` |
-| D-pad (MCP23009E expander) | all | `MCP23009-E` | `COMPOSANTS_SAMPLE` |
-| Distance (VL53L1X) | all | `VL53L1X` | `DRIVER_VL53L1X_SAMPLE` |
-| Motion (ISM330DL) | all | `ISM330DL` | `COMPOSANTS_SAMPLE` |
-| Magnetometer (LIS2MDL) | all | `LIS2MDL` | `COMPOSANTS_SAMPLE` |
-| Battery gauge (BQ27441) | all | `BQ27441` | `DRIVER_BQ27441_SAMPLE` |
-| Microphone | all | `STM32SAI` | `DRIVER_IMP34DT05_SAMPLE` |
-| Flash memory of the interface chip | all | `daplink_flash` | `DRIVER_DAPLINK_FLASH_SAMPLE` |
-| Bluetooth Low Energy | all | `Bluetooth` | `BLE_ANNONCE_SAMPLE` |
-| Temperature, humidity, pressure (BME280) | V1c | `BME280` | `DRIVER_BME280_SAMPLE` |
-| Round display (GC9A01) | V1c | none yet | |
-| Humidity, temperature (WSEN-HIDS) | V1a, V1b | `HTS221` | `COMPOSANTS_SAMPLE` |
-| Pressure (WSEN-PADS) | V1a, V1b | `WSEN-PADS` | `DRIVER_WSEN_SAMPLE` |
-| Light, colour, gesture (APDS-9960) | V1a, V1b | `APDS9960` | `DRIVER_APDS9960_SAMPLE` |
-| Display (SSD1327) | V1a, V1b | `SSD1327` | `DRIVER_SSD1327_SAMPLE` |
-| Jacdac connector | all | in progress ([codal-stm32#118](https://github.com/letssteam/codal-stm32/pull/118)) | |
+| RGB LED | all | `SteamiLed` | `CLIGNOTER_LED_SAMPLE` |
+| Buttons A, B and Menu, D-pad (MCP23009E expander) | all | `SteamiButtons`, `SteamiPad` | `LEDS_BOUTONS_SAMPLE` |
+| Distance (VL53L1X) | all | `SteamiDistance` | `DISTANCE_MESURE_SAMPLE` |
+| Motion (ISM330DL) | all | `SteamiAccelerometer`, `SteamiGyroscope` | `ACCUEIL_SAMPLE` |
+| Magnetometer (LIS2MDL) | all | `SteamiMagnetometer`, `SteamiCompass` | `ACCUEIL_SAMPLE` |
+| Battery gauge (BQ27441) | all | `SteamiBattery` | `BATTERIE_NIVEAU_SAMPLE` |
+| Microphone (IMP34DT05) | all | `SteamiIMP34DT05` | |
+| Files on the USB volume (flash memory of the interface chip) | all | `SteamiUsbFile` | `STOCKAGE_USB_SAMPLE` |
+| Temperature, humidity, pressure | V1c: BME280; V1a, V1b: WSEN-HIDS and WSEN-PADS | `SteamiTemperature`, `SteamiHumidity`, `SteamiPressure` | `METEO_SAMPLE` |
+| Light, colour, gesture (APDS-9960) | V1a, V1b | `SteamiLight`, `SteamiColor`, `SteamiGesture` | `LUMIERE_COULEUR_SAMPLE` |
+| Display | V1c: GC9A01, round, in colour; V1a, V1b: SSD1327, grey | `SteamiScreen`, `SteamiDisplay` | `PREMIER_PROGRAMME_SAMPLE` |
 
-A driver in this table exists and builds. It does not mean that it has been checked on the V1c:
-most of the samples were written for the first revisions.
+Two parts come from the CODAL libraries:
+
+| Component | Board | Library | Sample |
+| --- | --- | --- | --- |
+| Bluetooth Low Energy | all | [codal-stm32](https://github.com/letssteam/codal-stm32) | `BLE_ANNONCE_SAMPLE` |
+| Jacdac connector | all | [codal-jacdac](https://github.com/letssteam/codal-jacdac) | `JACDAC_MODULES_SAMPLE` |
+
+The Bluetooth sample builds, but has not been checked on a V1c yet.
 
 Known limits of the model:
 
 - the pins of the expander (`p24`, `p25`, `p28`, `p29` and the four directions of the D-pad) are
-  declared but do not work as pins: use the `MCP23009-E` driver
+  declared but do not work as pins: use `SteamiButtons` or `SteamiPad`
   ([#22](https://github.com/steamicc/codal-stm32-STEAM32_WB55RG/issues/22));
-- the model does not know the revision of the board (same issue).
+- the model does not know the revision of the board (same issue): `Steami.releaseName()` gives it.
 
 ## Contributing
 
