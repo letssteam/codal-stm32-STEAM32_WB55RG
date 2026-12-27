@@ -114,6 +114,8 @@ Two parts come from the CODAL libraries:
 | Bluetooth Low Energy | all | [codal-stm32](https://github.com/letssteam/codal-stm32) | `BLE_ANNONCE_SAMPLE` |
 | Jacdac connector | all | [codal-jacdac](https://github.com/letssteam/codal-jacdac) | `JACDAC_MODULES_SAMPLE` |
 
+The Bluetooth sample builds, but has not been checked on a V1c yet.
+
 Known limits of the model:
 
 - the pins of the expander (`p24`, `p25`, `p28`, `p29` and the four directions of the D-pad) are
