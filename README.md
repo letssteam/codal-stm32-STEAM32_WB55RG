@@ -105,7 +105,7 @@ and V1b.
 | Motion (ISM330DL) | all | `SteamiAccelerometer`, `SteamiGyroscope` | `ACCUEIL_SAMPLE` |
 | Magnetometer (LIS2MDL) | all | `SteamiMagnetometer`, `SteamiCompass` | `ACCUEIL_SAMPLE` |
 | Battery gauge (BQ27441) | all | `SteamiBattery` | `BATTERIE_NIVEAU_SAMPLE` |
-| Microphone (IMP34DT05) | all | `SteamiIMP34DT05` | |
+| Microphone (IMP34DT05) | all | `SteamiMicrophone` | `MICROPHONE_NIVEAU_SAMPLE` |
 | Files on the USB volume (flash memory of the interface chip) | all | `SteamiUsbFile` | `STOCKAGE_USB_SAMPLE` |
 | Temperature, humidity, pressure | V1c: BME280; V1a, V1b: WSEN-HIDS and WSEN-PADS | `SteamiTemperature`, `SteamiHumidity`, `SteamiPressure` | `METEO_SAMPLE` |
 | Light, colour, gesture (APDS-9960) | V1a, V1b | `SteamiLight`, `SteamiColor`, `SteamiGesture` | `LUMIERE_COULEUR_SAMPLE` |
