@@ -4,7 +4,12 @@
 #include "CodalConfig.h"
 #include "STM32Pin.h"
 
-namespace {
+namespace codal {
+/**
+ * Index of each pin of the board, from which its component id is built.
+ *
+ * GPIO_1 to GPIO_8 are the pins of the I/O expander.
+ */
 enum class PinIndex : int {
     PC_4   = 0,
     PA_5   = 1,
@@ -59,8 +64,9 @@ enum class PinIndex : int {
     GPIO_7 = 50,
     GPIO_8 = 51,
 };
+}  // namespace codal
 
-#define PIN_ID(X)    (DEVICE_ID_IO_P0 + (int)::PinIndex::X)
+#define PIN_ID(X)    (DEVICE_ID_IO_P0 + (int)codal::PinIndex::X)
 
 #define ID_PIN_PC4   PIN_ID(PC_4)
 #define ID_PIN_PA5   PIN_ID(PA_5)
@@ -115,11 +121,9 @@ enum class PinIndex : int {
 #define ID_PIN_GPIO7 PIN_ID(GPIO_7)
 #define ID_PIN_GPIO8 PIN_ID(GPIO_8)
 
-}  // namespace
-
 //
-// Component IDs for each pin.
-// The can be user defined, but uniquely identify a pin when using the eventing APIs/
+// Component ids of the pins, by function on the board.
+// They identify a pin in the event APIs.
 //
 
 #define ID_PIN_P0                  ID_PIN_PC4

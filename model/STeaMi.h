@@ -20,13 +20,13 @@
 // Status flag values
 #define DEVICE_INITIALIZED 0x01
 
+namespace codal {
 /**
  * Class definition for a STeaMi device.
  *
  * Represents the device as a whole, and includes member variables that represent various device drivers
  * used to control aspects of the STeaMi.
  */
-namespace codal {
 class STeaMi : public CodalComponent {
   public:
     STM32LowLevelTimer lowLevelTimer;
@@ -40,27 +40,22 @@ class STeaMi : public CodalComponent {
     STM32SPI spiExt;
     STM32SPI spiInt;
 
-  private:
-    /**
-     * A listener to perform actions as a result of Message Bus reflection.
-     *
-     * In some cases we want to perform lazy instantiation of components, such as
-     * the compass and the accelerometer, where we only want to add them to the idle
-     * fiber when someone has the intention of using these components.
-     */
-    void onListenerRegisteredEvent(Event evt);
-
-  public:
     /**
      * Constructor.
      *
-     * Create a representation of a Genuino Zero device, which includes member variables
+     * Create a representation of the STeaMi board, which includes member variables
      * that represent various device drivers used to control aspects of the board.
      */
     STeaMi();
 
     /**
      * Post constructor initialisation method.
+     *
+     * Starts the fiber scheduler, then initialises every registered component.
+     *
+     * @return DEVICE_OK, or DEVICE_NOT_SUPPORTED if the device is already initialised.
+     *
+     * @note Call it before using any other member of this class.
      */
     int init() override final;
 
@@ -70,7 +65,7 @@ class STeaMi : public CodalComponent {
      * @return A ManagedString representing the serial number of this device.
      *
      * @code
-     * ManagedString serialNumber = uBit.getSerial();
+     * ManagedString serialNumber = steami.getSerial();
      * @endcode
      */
     static ManagedString getSerial();
@@ -90,12 +85,10 @@ class STeaMi : public CodalComponent {
      * @param milliseconds the amount of time, in ms, to wait for. This number cannot be negative.
      *
      * @code
-     * uBit.sleep(20); //sleep for 20ms
+     * steami.sleep(20); // sleep for 20ms
      * @endcode
      *
-     * @note This operation is currently limited by the rate of the system timer, therefore
-     *       the granularity of the sleep operation is limited to 4 ms, unless the rate of
-     *       the system timer is modified.
+     * @note The granularity is the period of the scheduler tick (SCHEDULER_TICK_PERIOD_US).
      */
     void sleep(uint32_t milliseconds);
 
@@ -116,18 +109,9 @@ class STeaMi : public CodalComponent {
      *
      * @return The time since the last reset, in milliseconds.
      *
-     * @note This will value overflow after 1.6 months.
+     * @note This value overflows after about 49 days (32 bits).
      */
-    // TODO: handle overflow case.
     unsigned long systemTime();
-
-    /**
-     * Determines if any persistent storage needs to be erased following the reprogramming
-     * of the micro:bit.
-     *
-     * @param forceErase Force an erase of user data, even if we have not detected a reflash event.
-     */
-    void eraseUserStorage(bool forceErase = false);
 };
 
 extern STeaMi* default_device_instance;
