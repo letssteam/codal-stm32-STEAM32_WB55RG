@@ -44,11 +44,12 @@ jobs:
         include:
           - name: default application
             make: build_codal-stm32-STEAM32_WB55RG
+          # The two names below are those of the required checks of main: the samples have others.
           # Uses every pin and bus of the model.
           - name: DEMO_SAMPLE
-            make: build_codal-steami-samples SAMPLE=DEMO_SAMPLE
+            make: build_codal-steami-samples SAMPLE=COMPOSANTS_SAMPLE
           - name: BLE_BROADCAST_SAMPLE
-            make: build_codal-steami-samples SAMPLE=BLE_BROADCAST_SAMPLE
+            make: build_codal-steami-samples SAMPLE=BLE_ANNONCE_SAMPLE
     name: build (${{ matrix.name }})
     steps:
       - name: Checkout the development environment

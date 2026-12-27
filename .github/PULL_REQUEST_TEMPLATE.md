@@ -10,7 +10,7 @@
 
 ## Checklist
 
-- [ ] The default application and `DEMO_SAMPLE` build
+- [ ] The default application and `COMPOSANTS_SAMPLE` build
 - [ ] Sources formatted with `.clang-format`
 - [ ] Tried on a board, or the summary says that it was not
 - [ ] README updated (if the model changes)
