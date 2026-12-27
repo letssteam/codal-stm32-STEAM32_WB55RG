@@ -1,0 +1,69 @@
+# Contributing
+
+This repository holds the model of the STeaMi board for CODAL. Drivers go to
+[codal-stm32](https://github.com/letssteam/codal-stm32), samples to
+[codal-steami-samples](https://github.com/steamicc/codal-steami-samples).
+
+## Getting started
+
+Work in the development environment, [codal-steami](https://github.com/steamicc/codal-steami):
+`make setup` clones this repository in `codal/libraries/codal-stm32-STEAM32_WB55RG`. Then, in this
+folder:
+
+```bash
+npm ci   # git hooks; needs Node.js 20.17 or later
+```
+
+The toolchain image has no Node.js: install the hooks and commit on your machine, not in the dev
+container. Without the hooks, the same checks run on each pull request.
+
+## Workflow
+
+1. Open an issue.
+2. Create a branch from `main`: `<type>/<kebab-case>`, for example `fix/edge-connector-pins`.
+3. Build the default application and `DEMO_SAMPLE`; try them on a board when the change can alter
+   how a program runs.
+4. Open a pull request that references the issue (`Closes #N`).
+5. It is merged with a squash once the CI is green: its title becomes the commit message.
+
+Branch types: `feat`, `fix`, `docs`, `tooling`, `ci`, `test`, `style`, `chore`, `refactor`.
+
+`main` is used as it is by the samples and by MakeCode: a merge reaches them at once.
+
+## Commit messages
+
+[Conventional Commits](https://www.conventionalcommits.org), in English, as in the STeaMi
+libraries:
+
+```text
+<type>(<scope>): <Description with a capital letter and a final period.>
+```
+
+- Header of 78 characters at most; no emoji; no attribution line.
+- Scope, optional: `model`, `cmake`, `target`, `scripts`, `ci`, `docs`, `deps`.
+
+Examples:
+
+```text
+fix(model): Map P19 to PC0 and P20 to PC1.
+docs: List the drivers of each board revision.
+```
+
+## Model
+
+- A pin or a bus comes from the schematic of the board
+  ([steami-reference-design](https://github.com/steamicc/steami-reference-design)), checked for
+  each revision.
+- Renaming a member breaks the samples: open the matching pull request in
+  `codal-steami-samples` and merge both together.
+- The sources follow `.clang-format`; the CI checks it.
+
+## Checks
+
+| Check | What |
+| --- | --- |
+| `format` | `clang-format` on `model/` and `samples/` |
+| `build` | default application, `DEMO_SAMPLE` and `BLE_BROADCAST_SAMPLE` |
+| `check-commits` | branch name, commit messages, pull request title |
+
+The toolchain image is pinned by digest and follows the one of `codal-steami`.
