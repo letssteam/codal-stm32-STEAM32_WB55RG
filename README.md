@@ -9,6 +9,10 @@ C++ runtime developed by Lancaster University and used by Microsoft MakeCode.
 This repository describes the board to CODAL: its pins, its buses and its build settings. It
 contains no driver.
 
+`steami.init()` draws the eyes of the STeaMi on the display, as MicroPython and Arduino do: a program that does
+not use the display never leaves on it what the last one drew. It takes about 0.35 s on a V1c. To keep the
+display as it is, set `"STEAMI_BOOT_EYES": 0` in the `config` of `codal.json`.
+
 The CODAL support of the board is being resumed (December 2026). The maintained ways to program the
 board are MicroPython and Arduino: see the [STeaMi wiki](https://wiki.steami.cc).
 
@@ -30,7 +34,7 @@ boards are in `letssteam`.
 In this repository:
 
 - `model/`: the `STeaMi` class (timer, message bus, serial port, I2C and SPI buses) and the
-  `STeaMiIO` class (pins);
+  `STeaMiIO` class (pins), and the eyes shown at start-up (`STeaMiEyes`);
 - `target.json`: processor, compiler flags and CODAL settings;
 - `target-locked.json`: the same, with the exact versions of the libraries;
 - `samples/main.cpp`: the default application (Blink), used when there is no other;
