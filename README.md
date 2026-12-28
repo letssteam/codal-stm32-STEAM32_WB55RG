@@ -121,12 +121,11 @@ Two parts come from the CODAL libraries:
 
 The Bluetooth sample builds, but has not been checked on a V1c yet.
 
-Known limits of the model:
+The model stays the same on every revision:
 
-- the pins of the expander (`p24`, `p25`, `p28`, `p29` and the four directions of the D-pad) are
-  declared but do not work as pins: use `SteamiButtons` or `SteamiPad`
-  ([#22](https://github.com/steamicc/codal-stm32-STEAM32_WB55RG/issues/22));
-- the model does not know the revision of the board (same issue): `Steami.releaseName()` gives it.
+- it has only the pins of the STM32WB55. Those of the expander, P24, P25, P28, P29 and the four directions of the
+  D-pad, are read with `SteamiPad` and `SteamiButtons`;
+- it does not give the revision of the board: `Steami.releaseName()` does.
 
 ## Contributing
 
