@@ -67,7 +67,8 @@ not read it: they follow `main`. To renew it, once the libraries are tried on a 
 2. Open a pull request titled `chore(deps): Snapshot v1.2.0 of the libraries.`
 3. Once it is merged, put the tag `v1.2.0` on the merged commit and push it.
 
-`make tag_codal-stm32-STEAM32_WB55RG` of `codal-steami` does not work here: it pushes to `main`.
+In `codal-steami`, `make tag_codal-stm32-STEAM32_WB55RG VERSION=v1.2.0` does step 1: it creates the
+branch and runs the script. It does not commit or push.
 
 ## Checks
 
