@@ -74,3 +74,29 @@ jobs:
         run: |
           git config --global --add safe.directory '*'
           test "$(git -C "codal/libraries/$TARGET" rev-parse HEAD)" = "$GITHUB_SHA"
+
+  # What a program without "dev" in its codal.json gets: the libraries of target-locked.json.
+  locked:
+    name: build (locked libraries)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: letssteam/makecode-toolchain:latest@sha256:957c27d3d589234f31a24e7ecb4dd5dc336055413b0161c751c3fbfeeef5f909
+      options: --user 1001 --security-opt no-new-privileges
+    steps:
+      - name: Checkout the build system
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: letssteam/codal
+
+      - name: Checkout this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: libraries/${{ env.TARGET }}
+
+      - name: Build
+        run: |
+          printf '{"target": {"name": "%s", "url": "https://github.com/%s", "branch": "main", "type": "git"}}' \
+            "$TARGET" "$GITHUB_REPOSITORY" > codal.json
+          python3 build.py
+          test -s STM32.hex

@@ -58,12 +58,24 @@ docs: List the drivers of each board revision.
   `codal-steami-samples` and merge both together.
 - The sources follow `.clang-format`; the CI checks it.
 
+## Snapshots
+
+`target-locked.json` pins the libraries at versions that work together. MakeCode and the samples do
+not read it: they follow `main`. To renew it, once the libraries are tried on a board:
+
+1. In a branch, run `python3 scripts/snapshot.py v1.2.0`, with the next version.
+2. Open a pull request titled `chore(deps): Snapshot v1.2.0 of the libraries.`
+3. Once it is merged, put the tag `v1.2.0` on the merged commit and push it.
+
+`make tag_codal-stm32-STEAM32_WB55RG` of `codal-steami` does not work here: it pushes to `main`.
+
 ## Checks
 
 | Check | What |
 | --- | --- |
 | `format` | `clang-format` on `model/` and `samples/` |
 | `build` | default application, `COMPOSANTS_SAMPLE` and `BLE_ANNONCE_SAMPLE` |
+| `build (locked libraries)` | the default application with the locked libraries |
 | `check-commits` | branch name, commit messages, pull request title |
 
 The toolchain image is pinned by digest and follows the one of `codal-steami`.
