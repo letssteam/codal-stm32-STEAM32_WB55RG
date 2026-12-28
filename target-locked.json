@@ -46,7 +46,7 @@
             "url": "https://github.com/letssteam/codal-core.git"
         },
         {
-            "branch": "ab0d21d5c2ac9522580510b17741bad56e0611e2",
+            "branch": "6f71d49d18281bda265c038ee1ab3043f9340244",
             "name": "codal-stm32",
             "type": "git",
             "url": "https://github.com/letssteam/codal-stm32"
