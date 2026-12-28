@@ -56,6 +56,10 @@ docs: List the drivers of each board revision.
   each revision.
 - Renaming a member breaks the samples: open the matching pull request in
   `codal-steami-samples` and merge both together.
+- `I2C_TIMING_SM`, `I2C_TIMING_FM` and `I2C_TIMING_FMP` in `target.json` are the timings of the I2C at
+  100 kHz, 400 kHz and 1 MHz, for its 64 MHz clock (PCLK1). They save the search of the Arduino core at
+  the first transfer, about 0.1 s for each speed. If that clock changes, remove them, read the `TIMINGR`
+  register at each speed after `i2c_init()`, and write the new values.
 - The sources follow `.clang-format`; the CI checks it.
 
 ## Snapshots
