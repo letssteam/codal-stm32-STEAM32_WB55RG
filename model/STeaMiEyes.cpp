@@ -104,7 +104,7 @@ constexpr uint8_t GRAY_SETTINGS[] = {
 
 class Panel {
   public:
-    Panel(STeaMi& steami, uint32_t frequency) : spi(steami.spiInt), dc(steami.io.misoDisplay), cs(steami.io.csDisplay)
+    Panel(STeaMi& steami, uint32_t frequency) : spi(steami.spiInt), dc(steami.io.dcDisplay), cs(steami.io.csDisplay)
     {
         cs.setDigitalValue(1);
         // The D/C pin of the display is the MISO of the bus.

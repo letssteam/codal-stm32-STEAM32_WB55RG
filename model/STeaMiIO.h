@@ -202,11 +202,12 @@ class STeaMiIO {
     STM32Pin csDisplay;
     STM32Pin resetDisplay;
     STM32Pin mosiDisplay;
-    STM32Pin misoDisplay;
+    STM32Pin dcDisplay;  // PB4, also the MISO of this SPI bus: the display sends nothing
     STM32Pin sckDisplay;
+    STM32Pin& misoDisplay;  // old name of dcDisplay, until every program uses the new one
 
     STM32Pin extScl;
-    STM32Pin extsda;
+    STM32Pin extSda;
 
     STM32Pin intScl;
     STM32Pin intSda;
@@ -239,7 +240,7 @@ class STeaMiIO {
     STM32Pin buttonMenu;
 
     STM32Pin speaker;
-    STM32Pin runmic;
-    STM32Pin microphone;
+    STM32Pin micClk;
+    STM32Pin micIn;
 };
 }  // namespace codal
