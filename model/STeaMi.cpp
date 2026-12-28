@@ -40,6 +40,10 @@ STeaMi::STeaMi()
     status                  = 0;
     default_device_instance = this;
     default_serial_debug    = &serial;
+
+    // The fastest speed of the chips of the board: the APDS-9960 does not work at 1 MHz.
+    i2cInt.setFrequency(400'000);
+    i2cExt.setFrequency(400'000);
 }
 
 int STeaMi::init()
