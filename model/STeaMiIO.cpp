@@ -28,7 +28,6 @@ codal::STeaMiIO::STeaMiIO()
       mosiDisplay(ID_PIN_SPI_INT_MOSI, PinNumber::PB_5, PIN_CAPABILITY_DIGITAL),
       dcDisplay(ID_PIN_SPI_INT_MISO, PinNumber::PB_4, PIN_CAPABILITY_DIGITAL),
       sckDisplay(ID_PIN_SPI_INT_SCK, PinNumber::PA_1, PIN_CAPABILITY_DIGITAL),
-      misoDisplay(dcDisplay),
 
       extScl(ID_PIN_I2C_EXT_SCL, PinNumber::PC_0, PIN_CAPABILITY_DIGITAL),
       extSda(ID_PIN_I2C_EXT_SDA, PinNumber::PC_1, PIN_CAPABILITY_DIGITAL),

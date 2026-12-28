@@ -204,7 +204,6 @@ class STeaMiIO {
     STM32Pin mosiDisplay;
     STM32Pin dcDisplay;  // PB4, also the MISO of this SPI bus: the display sends nothing
     STM32Pin sckDisplay;
-    STM32Pin& misoDisplay;  // old name of dcDisplay, until every program uses the new one
 
     STM32Pin extScl;
     STM32Pin extSda;
