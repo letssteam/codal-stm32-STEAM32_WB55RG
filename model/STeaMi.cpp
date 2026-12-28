@@ -32,9 +32,9 @@ STeaMi::STeaMi()
       io(),
       serial(io.serialTx, io.serialRx),
       i2cInt(io.intSda, io.intScl),
-      i2cExt(io.extsda, io.extScl),
+      i2cExt(io.extSda, io.extScl),
       spiExt(io.miso, io.mosi, io.sck),
-      spiInt(io.misoDisplay, io.mosiDisplay, io.sckDisplay)
+      spiInt(io.dcDisplay, io.mosiDisplay, io.sckDisplay)
 {
     // Clear our status
     status                  = 0;

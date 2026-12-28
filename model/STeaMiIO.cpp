@@ -26,11 +26,12 @@ codal::STeaMiIO::STeaMiIO()
       csDisplay(ID_PIN_CS_DISPLAY, PinNumber::PD_0, PIN_CAPABILITY_DIGITAL),
       resetDisplay(ID_PIN_RST_DISPLAY, PinNumber::PA_12, PIN_CAPABILITY_DIGITAL),
       mosiDisplay(ID_PIN_SPI_INT_MOSI, PinNumber::PB_5, PIN_CAPABILITY_DIGITAL),
-      misoDisplay(ID_PIN_SPI_INT_MISO, PinNumber::PB_4, PIN_CAPABILITY_DIGITAL),
+      dcDisplay(ID_PIN_SPI_INT_MISO, PinNumber::PB_4, PIN_CAPABILITY_DIGITAL),
       sckDisplay(ID_PIN_SPI_INT_SCK, PinNumber::PA_1, PIN_CAPABILITY_DIGITAL),
+      misoDisplay(dcDisplay),
 
       extScl(ID_PIN_I2C_EXT_SCL, PinNumber::PC_0, PIN_CAPABILITY_DIGITAL),
-      extsda(ID_PIN_I2C_EXT_SDA, PinNumber::PC_1, PIN_CAPABILITY_DIGITAL),
+      extSda(ID_PIN_I2C_EXT_SDA, PinNumber::PC_1, PIN_CAPABILITY_DIGITAL),
 
       intScl(ID_PIN_I2C_INT_SCL, PinNumber::PB_8, PIN_CAPABILITY_DIGITAL),
       intSda(ID_PIN_I2C_INT_SDA, PinNumber::PB_9, PIN_CAPABILITY_DIGITAL),
@@ -63,7 +64,7 @@ codal::STeaMiIO::STeaMiIO()
       buttonMenu(ID_PIN_MENU_BUTTON, PinNumber::PA_0, PIN_CAPABILITY_DIGITAL),
 
       speaker(ID_PIN_SPEAKER, PinNumber::PA_11, PIN_CAPABILITY_ALL),
-      runmic(ID_PIN_MIC_CLK, PinNumber::PA_3, PIN_CAPABILITY_DIGITAL),
-      microphone(ID_PIN_MIC_IN, PinNumber::PA_10, PIN_CAPABILITY_DIGITAL)
+      micClk(ID_PIN_MIC_CLK, PinNumber::PA_3, PIN_CAPABILITY_DIGITAL),
+      micIn(ID_PIN_MIC_IN, PinNumber::PA_10, PIN_CAPABILITY_DIGITAL)
 {
 }
