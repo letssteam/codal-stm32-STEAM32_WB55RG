@@ -36,7 +36,8 @@ In this repository:
 - `model/`: the `STeaMi` class (timer, message bus, serial port, I2C and SPI buses) and the
   `STeaMiIO` class (pins), and the eyes shown at start-up (`STeaMiEyes`);
 - `target.json`: processor, compiler flags and CODAL settings;
-- `target-locked.json`: the same, with the exact versions of the libraries;
+- `target-locked.json`: the same, with the exact versions of the libraries, for a `codal.json` without
+  `"dev": true`;
 - `samples/main.cpp`: the default application (Blink), used when there is no other;
 - `scripts/`: OpenOCD configuration and SVD file, used by the debugger.
 
