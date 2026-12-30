@@ -87,10 +87,10 @@ auto main() -> int
 | `steami.spiExt` | SPI bus of the edge connector (P13, P14, P15) |
 | `steami.io` | Pins: `p0` to `p16`, `p19`, `p20`, LEDs, buttons A, B and Menu, speaker, microphone… |
 
-`steami.i2cInt` starts at 100 kHz, and `steami.i2cExt` at 400 kHz. At 400 kHz, more transfers of
-`steami.i2cInt` fail on a board without a battery: its gauge starts again about twice a second. Do not go to
-1 MHz there: the APDS-9960 of the V1a and V1b does not work at that speed. For a slower module on the edge
-connector, call `steami.i2cExt.setFrequency(100'000)`.
+Both I2C buses start at 100 kHz, as in Arduino and MicroPython. A program can ask for more, for example
+`steami.i2cExt.setFrequency(400'000)`. On `steami.i2cInt`, more transfers fail at 400 kHz on a board without a
+battery: its gauge starts again about twice a second. Do not go to 1 MHz there: the APDS-9960 of the V1a and
+V1b does not work at that speed.
 
 The drivers are in [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib/blob/main/codal/README.md),
 shared with Arduino. Its `Steami` object finds the revision of the board, and gives each quantity from
