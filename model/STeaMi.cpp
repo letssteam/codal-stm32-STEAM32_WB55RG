@@ -41,10 +41,10 @@ STeaMi::STeaMi()
     default_device_instance = this;
     default_serial_debug    = &serial;
 
-    // Without a battery, the gauge of the board starts again about twice a second and can cut a transfer. That is
-    // much rarer at 100 kHz than at 400 kHz.
+    // The same speed as in Arduino and MicroPython. On the internal bus, it also makes the cut transfers much rarer:
+    // without a battery, the gauge of the board starts again about twice a second.
     i2cInt.setFrequency(100'000);
-    i2cExt.setFrequency(400'000);
+    i2cExt.setFrequency(100'000);
 }
 
 int STeaMi::init()
