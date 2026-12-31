@@ -81,6 +81,7 @@ branch and runs the script. It does not commit or push.
 | `lint` | workflows, `clang-format` on `model/` and `samples/` |
 | `build` | default application, `COMPOSANTS_SAMPLE` and `BLE_ANNONCE_SAMPLE` |
 | `build (locked libraries)` | the default application with the locked libraries |
+| `ci-ok` | green when the jobs above are |
 | `check-commits` | branch name, commit messages |
 | `pr-title` | pull request title |
 

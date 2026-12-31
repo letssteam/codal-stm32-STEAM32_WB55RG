@@ -53,7 +53,7 @@ jobs:
         include:
           - name: default application
             make: build_codal-stm32-STEAM32_WB55RG
-          # The two names below are those of the required checks of main: the samples have others.
+          # The samples of the two builds below have other names.
           # Uses every pin and bus of the model.
           - name: DEMO_SAMPLE
             make: build_codal-steami-samples SAMPLE=COMPOSANTS_SAMPLE
@@ -109,3 +109,18 @@ jobs:
             "$TARGET" "$GITHUB_REPOSITORY" > codal.json
           python3 build.py
           test -s STM32.hex
+
+  # Green when all the other jobs of the workflow are. Required check: do not rename it.
+  ci-ok:
+    name: ci-ok
+    needs: [lint, build, locked]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read the results of the other jobs
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTS"
+          jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"
