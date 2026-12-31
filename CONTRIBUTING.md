@@ -78,9 +78,10 @@ branch and runs the script. It does not commit or push.
 
 | Check | What |
 | --- | --- |
-| `format` | `clang-format` on `model/` and `samples/` |
+| `lint` | workflows, `clang-format` on `model/` and `samples/` |
 | `build` | default application, `COMPOSANTS_SAMPLE` and `BLE_ANNONCE_SAMPLE` |
 | `build (locked libraries)` | the default application with the locked libraries |
-| `check-commits` | branch name, commit messages, pull request title |
+| `check-commits` | branch name, commit messages |
+| `pr-title` | pull request title |
 
 The toolchain image is pinned by digest and follows the one of `codal-steami`.

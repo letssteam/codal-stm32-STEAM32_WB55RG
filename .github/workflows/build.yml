@@ -19,7 +19,7 @@ env:
   TARGET: codal-stm32-STEAM32_WB55RG
 
 jobs:
-  format:
+  lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:
