@@ -8,7 +8,20 @@ module.exports = {
       issuePrefixes: ['#'],
     },
   },
+  // commitlint does not look at the case of a subject that starts with a symbol: without this rule,
+  // "fix: :bug: text." would pass.
+  plugins: [
+    {
+      rules: {
+        'subject-no-emoji': ({ subject }) => [
+          !/(^|\s):[a-z0-9_+-]+:(\s|$)|\p{Extended_Pictographic}/u.test(subject || ''),
+          'subject must not hold an emoji',
+        ],
+      },
+    },
+  ],
   rules: {
+    'subject-no-emoji': [2, 'always'],
     'subject-case': [2, 'always', ['sentence-case']],
     'subject-full-stop': [2, 'always', '.'],
     'header-max-length': [2, 'always', 78],
